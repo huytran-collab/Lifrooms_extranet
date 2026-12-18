@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Lộ trình production · Extranet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#5F6F73;--line:#DCE4E4;
+ --acc:#1F7A52;--acc-soft:#E5F3EC;--ok:#0B7A48;--ok-soft:#E4F2EA;--hold:#A8761C;--hold-soft:#F8EFDE;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#8B9A9E;--line:#263133;--acc:#4FB382;--acc-soft:#14271E;--ok:#3FC084;--ok-soft:#0F281D;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#8B9A9E;--line:#263133;--acc:#4FB382;--acc-soft:#14271E;--ok:#3FC084;--ok-soft:#0F281D;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+.wrap{max-width:960px;margin:0 auto;min-width:0}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-top:28px}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:750;margin:8px 0;text-wrap:balance}
+h2{font-size:18px;font-weight:700;margin:36px 0 12px}
+.sub{color:var(--mute);font-size:14.5px;margin:0;max-width:680px}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.count{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.count b{display:block;font-size:26px;line-height:1.1;font-weight:750}
+.count span{font-size:13px;color:var(--mute)}
+.count.ok b{color:var(--ok)}
+.count.doing b{color:var(--acc)}
+.count.dec b{color:var(--hold)}
+.progress{margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;gap:6px}
+.progress .lbl{font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.rows{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:14.5px;flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row .m{color:var(--mute);font-size:13.5px}
+.draft{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.draft .k{font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.draft p{margin:0;font-size:15px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:8px}
+details summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650;font-size:15px;flex-wrap:wrap}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--mute);font-size:18px;font-weight:400;margin-left:auto}
+details[open] summary::after{content:"−"}
+details .body{padding:0 16px 14px;font-size:14px;display:grid;gap:6px}
+details .body p{margin:0}
+details .body .m{color:var(--mute)}
+.pill{font-size:12px;font-weight:650;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.p-ok{background:var(--ok-soft);color:var(--ok)}
+.p-doing{background:var(--acc-soft);color:var(--acc)}
+.p-dec{background:var(--hold-soft);color:var(--hold);border:1px dashed var(--hold)}
+.p-none{background:var(--sunk);color:var(--mute)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.mcard .k{font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.1em}
+.mcard h3{margin:0;font-size:15px;line-height:1.35}
+.mcard .now{font-size:13.5px;color:var(--mute)}
+.mcard ul{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:3px}
+.tblw{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:650}
+tr:last-child td{border-bottom:0}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.col{background:var(--sunk);border-radius:12px;padding:10px;display:grid;gap:8px;align-content:start;min-width:0}
+.col h3{margin:2px 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:650}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.4}
+.chip b{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:600}
+.chip.doing{border-color:var(--acc);background:var(--acc-soft)}
+.chip.dec{border-style:dashed;border-color:var(--hold);background:transparent}
+.chip.none{border-style:dashed;color:var(--mute);background:transparent}
+.checks{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.list{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px}
+@media (max-width:820px){
+ .cards3{grid-template-columns:1fr}
+ .board{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="kicker">Extranet · production · cập nhật 18/12/2026</div>
+<h1>Lộ trình production · Extranet</h1>
+<p class="sub">Bấm vào từng mục để xem chi tiết. Trạng thái lấy từ production (chỉ đọc, khách sạn 9Trip Stay), bảng vé ngày 18/12 và xác nhận của anh. Mục tiêu và số đo là đề xuất.</p>
+
+<div class="counts">
+  <div class="count ok"><b>5</b><span>Hoàn thành</span></div>
+  <div class="count doing"><b>2</b><span>Đang làm</span></div>
+  <div class="count dec"><b>2</b><span>Chờ dữ liệu</span></div>
+</div>
+<div class="progress">
+  <div class="lbl">Màn đã xong: <b>5 / 9</b></div>
+  <div class="bar"><i style="width:56%"></i></div>
+</div>
+
+<h2>Mốc gần nhất</h2>
+<div class="rows">
+  <div class="row"><span>Thẻ xem trước link (FEAT-1218-0001)</span><span class="m">đang làm · chưa có ngày ước tính</span></div>
+  <div class="row"><span>Đã chốt 3 quyết định (Khách sạn, Tài chính, Xếp hạng &amp; Đánh giá)</span><span class="m">Khách sạn, Tài chính đợi nối MCP Bubble · Xếp hạng đang EDA</span></div>
+  <div class="row"><span>Xác nhận 5 màn có dữ liệu trên production</span><span class="m">5 / 5 đã xác nhận</span></div>
+</div>
+
+<h2>Đầu ra sản phẩm</h2>
+<div class="draft">
+  <div class="k">Nháp · chưa chốt</div>
+  <p>Lifrooms Extranet tồn tại để khách sạn xem doanh thu thật, làm việc với Account Team ở một nơi thay thế hoàn toàn Zalo, và thấy số liệu, báo cáo, dashboard đủ hơn các kênh OTA. Lifrooms thu tiền API, và dữ liệu API dùng để làm dashboard cho khách sạn. Mọi thứ được đo để chuyển khách sạn từ quan tâm sang trả tiền.</p>
+</div>
+
+<details open>
+  <summary>Thay thế hoàn toàn Zalo khi làm việc với Account Team <span class="pill p-ok">đã chốt</span></summary>
+  <div class="body">
+    <p><b>Đã chốt:</b> Extranet thay thế hoàn toàn Zalo cho việc làm với Account Team.</p>
+    <p><b>Đã có:</b> Tin nhắn, Yêu cầu giá (có chuỗi duyệt Account Team), nút Thêm hạng phòng ở Lịch &amp; Giá.</p>
+    <p><b>Còn thiếu:</b> màn Khách sạn (hồ sơ, hạng phòng, ảnh) đang đợi nối MCP dữ liệu từ Bubble. Thẻ xem trước link cho Tin nhắn theo dõi riêng ở M2.</p>
+    <p><b>Đo bằng:</b> tỷ lệ trao đổi giá và hạng phòng xử lý trên Extranet thay cho Zalo (đề xuất).</p>
+  </div>
+</details>
+<details>
+  <summary>Số liệu và báo cáo đủ hơn kênh OTA <span class="pill p-ok">đã chốt</span></summary>
+  <div class="body">
+    <p><b>Đã chốt:</b> kênh OTA thiếu số liệu và báo cáo; Lifrooms có đủ hơn. Đây là lợi thế cần đo.</p>
+    <p><b>Đã có:</b> Hiệu suất (doanh thu, kênh, số booking, DoD / WoW / MoM), chỉ đọc.</p>
+    <p><b>Còn thiếu:</b> phần ghi (đẩy giá, tồn phòng lên kênh) là việc riêng ở P4, chưa có vé. Phần này quyết định khả năng thay thế kênh.</p>
+    <p><b>Đo bằng:</b> số báo cáo Extranet có mà OTA không có (đề xuất).</p>
+  </div>
+</details>
+<details>
+  <summary>CMS chỉ báo cáo dạng bảng <span class="pill p-ok">đã chốt</span></summary>
+  <div class="body">
+    <p><b>Đã chốt:</b> CMS là báo cáo dạng bảng, không có dashboard. Lifrooms có dashboard với biểu đồ và chỉ số.</p>
+    <p><b>Đã có:</b> Hiệu suất có biểu đồ, bảng theo kênh và chỉ số so sánh.</p>
+    <p><b>Còn thiếu:</b> không thiếu dashboard. Cần đo xem khách sạn có mở dashboard Extranet thay cho bảng CMS không.</p>
+    <p><b>Đo bằng:</b> số khách sạn mở Extranet thay cho bảng CMS (đề xuất).</p>
+  </div>
+</details>
+<details>
+  <summary>Thu tiền API để làm dashboard cho khách sạn <span class="pill p-dec">còn mở: cách tính tiền</span></summary>
+  <div class="body">
+    <p><b>Theo PM:</b> thu tiền API là để làm dashboard cho khách sạn.</p>
+    <p><b>Đã có:</b> sidebar có "Gói dịch vụ: Tiêu chuẩn", nên khái niệm gói đã có. Màn Tài chính đang đợi nối MCP dữ liệu từ Bubble.</p>
+    <p><b>Còn mở:</b> cách tính tiền API (theo gói hay theo kết nối), và gói nào có API. Trước đó anh chọn theo gói, nhưng giờ anh thấy chưa rõ nên để mở.</p>
+    <p><b>Đo bằng:</b> số khách sạn trả tiền API và doanh thu API mỗi tháng (đề xuất).</p>
+  </div>
+</details>
+<details>
+  <summary>Marketing / dịch vụ khác: chuyển đổi lead thành khách trả tiền <span class="pill p-ok">đã chốt</span></summary>
+  <div class="body">
+    <p><b>Đã chốt:</b> chuyển đổi là lead thành khách trả tiền.</p>
+    <p><b>Đã có:</b> Marketing có 3 sản phẩm và nút Đăng ký tư vấn. Trang Hiệu suất đưa số để thuyết phục.</p>
+    <p><b>Còn thiếu:</b> pipeline lead (Mới, Đã liên hệ, Đóng) chưa thấy trên production; spec FEAT-1120-0007 ở trạng thái cũ, cần kiểm lại. Tư vấn &amp; CSKH và Kế toán còn "sắp có".</p>
+    <p><b>Đo bằng:</b> tỷ lệ lead thành khách trả tiền mỗi tháng, và số ngày từ lead đến khi ký (đề xuất).</p>
+  </div>
+</details>
+
+<h2>Mục tiêu đo được</h2>
+<div class="cards3">
+  <div class="mcard">
+    <span class="k">M1</span>
+    <h3>Menu không còn mục trống hoặc số mẫu</h3>
+    <div class="now">Hiện 3 mục · cần về 0</div>
+    <div class="bar"><i style="width:0%"></i></div>
+    <ul>
+      <li>Đã chốt 3 quyết định</li>
+      <li>Khách sạn, Tài chính: đợi nối MCP dữ liệu từ Bubble</li>
+      <li>Xếp hạng &amp; Đánh giá: đang EDA dữ liệu, build dần</li>
+    </ul>
+  </div>
+  <div class="mcard">
+    <span class="k">M2</span>
+    <h3>Khách gửi link thấy thẻ xem trước đúng mẫu</h3>
+    <div class="now">0 / 3 tiêu chí: QA đạt · người nhận thấy thẻ · tải lại vẫn còn</div>
+    <div class="bar"><i style="width:0%"></i></div>
+    <ul>
+      <li>FEAT-1218-0001 · backlog</li>
+    </ul>
+  </div>
+  <div class="mcard">
+    <span class="k">M3</span>
+    <h3>Xác nhận kiểm đủ 5 màn có dữ liệu</h3>
+    <div class="now">5 / 5 đã xác nhận trên production</div>
+    <div class="bar"><i style="width:100%"></i></div>
+    <ul>
+      <li>Đã xác nhận: Tổng quan, Hiệu suất, Lịch &amp; Giá, Yêu cầu giá, Tin nhắn</li>
+      <li>Đã kiểm đủ Tổng quan, Hiệu suất, Lịch &amp; Giá, Yêu cầu giá, Tin nhắn</li>
+    </ul>
+  </div>
+</div>
+<p class="note">Số đo là đề xuất, anh thống nhất trước khi dùng để đánh giá.</p>
+
+<h2>Màn trên menu</h2>
+<details>
+  <summary>Tổng quan <span class="pill p-ok">hoàn thành</span></summary>
+  <div class="body">
+    <p>KPI tháng và so với tháng trước, RevPAR 6 tháng, nguồn đặt phòng, OCC theo tuần.</p>
+    <p>Mục "Cần xử lý" đang trống với 9Trip Stay.</p>
+    <p class="m">Kiểm: production, hôm nay.</p>
+  </div>
+</details>
+<details>
+  <summary>Lịch &amp; Giá <span class="pill p-ok">hoàn thành</span></summary>
+  <div class="body">
+    <p>Lịch tháng, lọc hạng phòng, nút Thêm hạng phòng đã hiện.</p>
+    <p class="m">Đã kiểm đủ trên production (M3).</p>
+  </div>
+</details>
+<details>
+  <summary>Khách sạn <span class="pill p-dec">chờ dữ liệu</span></summary>
+  <div class="body">
+    <p>Đợi nối MCP dữ liệu từ Bubble.</p>
+  </div>
+</details>
+<details>
+  <summary>Hiệu suất kinh doanh <span class="pill p-ok">hoàn thành</span></summary>
+  <div class="body">
+    <p>KPI và so sánh (tháng trước, tuần trước, hôm qua, cùng kỳ năm trước); doanh thu theo ngày; kênh đặt phòng; bảng theo kênh; số booking DoD / WoW / MoM.</p>
+    <p class="m">Chưa kiểm: bản điện thoại (chỉ kiểm máy tính). Console có lỗi 401 khi tải lần trước; dev cần xem.</p>
+  </div>
+</details>
+<details>
+  <summary>Xếp hạng &amp; Đánh giá <span class="pill p-doing">đang làm</span></summary>
+  <div class="body">
+    <p>Đang EDA dữ liệu, build dần.</p>
+  </div>
+</details>
+<details>
+  <summary>Dịch vụ khác <span class="pill p-doing">đang làm · 1 / 3</span></summary>
+  <div class="body">
+    <p>Quảng cáo có chi tiết. Tư vấn &amp; CSKH 24/7 và Kế toán trọn gói ghi "sắp có".</p>
+  </div>
+</details>
+<details>
+  <summary>Tài chính <span class="pill p-dec">chờ dữ liệu</span></summary>
+  <div class="body">
+    <p>Đợi nối MCP dữ liệu từ Bubble.</p>
+  </div>
+</details>
+<details>
+  <summary>Tin nhắn <span class="pill p-ok">hoàn thành</span></summary>
+  <div class="body">
+    <p>Hội thoại 1-1, nhóm chat, đính kèm, thả tim, chuông, panel thông tin: có theo bảng vé. Đã kiểm đủ trên production (M3).</p>
+    <p class="m">Thẻ xem trước link (FEAT-1218-0001) là việc bổ sung, theo dõi riêng ở M2.</p>
+  </div>
+</details>
+<details>
+  <summary>Yêu cầu giá <span class="pill p-ok">hoàn thành</span></summary>
+  <div class="body">
+    <p>Tab trạng thái và chuỗi duyệt Account Team đã hiện.</p>
+    <p class="m">Đã kiểm đủ trên production (M3).</p>
+  </div>
+</details>
+<p class="note">Đăng nhập và Phân quyền không nằm trên menu nên không đếm trong 9 màn.</p>
+
+<h2>Theo vòng làm việc (ví dụ)</h2>
+<div class="tblw"><table>
+  <tr><th>Mục tiêu</th><th>Đang làm</th><th>Kế tiếp</th><th>Sau đó</th></tr>
+  <tr><td><b>Thẻ xem trước link</b> · M2</td><td>FEAT-1218-0001 · backlog, chờ dev nhận</td><td>Kiểm lại trên tin thật khi dev xong</td><td>—</td></tr>
+  <tr><td><b>Xác nhận 5 màn</b> · M3</td><td>Đã xác nhận đủ 5 / 5 màn</td><td>—</td><td>—</td></tr>
+  <tr><td><b>Dọn menu</b> · M1</td><td>Xếp hạng &amp; Đánh giá: EDA dữ liệu, build dần</td><td>Nối MCP dữ liệu từ Bubble cho Khách sạn, Tài chính</td><td>Xếp hạng &amp; Đánh giá lên số thật</td></tr>
+  <tr><td><b>Marketing / dịch vụ khác</b></td><td>Dịch vụ khác đang làm 1 / 3</td><td>Tư vấn &amp; CSKH và Kế toán (sắp có)</td><td>Kiểm lại spec pipeline lead (FEAT-1120-0007)</td></tr>
+  <tr><td><b>Cách tính tiền API</b></td><td>—</td><td>Anh chốt cách tính</td><td>Dashboard cho khách sạn (chưa có vé)</td></tr>
+</table></div>
+<p class="note">Chưa có lịch sprint nên em sắp theo thứ tự việc. Độ dài sprint anh chọn (đề xuất 2 tuần).</p>
+
+<h2>Bản đồ trực quan</h2>
+<div class="board">
+  <div class="col">
+    <h3>Now</h3>
+    <div class="chip doing"><b>FEAT-1218-0001</b>Thẻ xem trước link · backlog</div>
+    <div class="chip doing"><b>Xếp hạng &amp; Đánh giá</b>EDA dữ liệu, build dần</div>
+    <div class="chip doing"><b>Dịch vụ khác</b>Đang làm 1 / 3</div>
+    <div class="chip dec"><b>Khách sạn · Tài chính</b>Đợi nối MCP dữ liệu từ Bubble</div>
+  </div>
+  <div class="col">
+    <h3>Next</h3>
+    <div class="chip none">Nối MCP Bubble cho Khách sạn</div>
+    <div class="chip none">Nối MCP Bubble cho Tài chính</div>
+    <div class="chip none">Xếp hạng &amp; Đánh giá lên số thật</div>
+  </div>
+  <div class="col">
+    <h3>Later</h3>
+    <div class="chip dec">Cách tính tiền API (còn mở)</div>
+    <div class="chip none">Tư vấn &amp; CSKH và Kế toán (sắp có)</div>
+    <div class="chip none">Pipeline lead cho Marketing / dịch vụ khác (kiểm lại spec)</div>
+  </div>
+</div>
+
+<h2>Điều kiện xong trước khi lên production</h2>
+<div class="checks">
+  <ul class="list">
+    <li><b>Sản phẩm:</b> số thật, nội dung đã chốt, không còn chữ "đang được xây dựng" hay số mẫu trên màn.</li>
+    <li><b>Vận hành:</b> đã kiểm trên production, không có lỗi mới trên console, có người nhận lỗi.</li>
+    <li><b>Hỗ trợ:</b> đội hỗ trợ biết tính năng mới và giới hạn của nó (ví dụ tin cũ không có thẻ).</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>
