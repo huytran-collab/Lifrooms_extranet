@@ -91,18 +91,167 @@ details summary .t{flex:1 1 260px;min-width:0}
 .wave{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;margin:22px 0 8px}
 .wave h3{margin:0;font-size:15.5px}
 .wave span{font-size:13px;color:var(--mute)}
+
+/* ===== Timeline (đầu trang) ===== */
+.tlw{max-width:1180px;margin:0 auto;padding-top:28px;min-width:0}
+.tl-title{margin:6px 0 2px;font-size:clamp(22px,3.4vw,28px);font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.tl-s{color:var(--mute);font-size:13px;margin-bottom:14px}
+.tl-s a{color:var(--acc);text-decoration:none;font-weight:600}.tl-s a:hover{text-decoration:underline}
+.tl-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px #0f172a0a,0 4px 16px #0f172a0a}
+.tl-sc{overflow-x:auto;padding-bottom:26px}
+.tl-g{display:grid;grid-auto-rows:32px;position:relative}
+.tl-m{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;border-left:1px solid var(--line);padding-left:6px}
+.tl-h{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-bottom:1px solid var(--line);line-height:1.2;position:relative;isolation:isolate}
+.tl-h small{font-size:9.5px;font-weight:600;color:var(--mute)}
+.tl-h.we{color:var(--mute)}
+.tl-h.td{color:#fff}.tl-h.td small{color:#fff}
+.tl-h.td::before{content:"";position:absolute;width:26px;height:30px;border-radius:8px;background:var(--acc);z-index:-1}
+.tl-we{background:var(--sunk);opacity:.6}
+.tl-lb{display:flex;align-items:center;gap:7px;padding-right:10px;font-size:12.5px;border-bottom:1px solid var(--line);z-index:1;white-space:nowrap;min-width:0}
+.tl-lb span{overflow:hidden;text-overflow:ellipsis}
+.tl-lb .n{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:16px;text-align:right;flex:none}
+.tl-lb i{width:8px;height:8px;border-radius:50%;flex:none}
+.tl-lb.ok i{background:#12a36f}.tl-lb.wip i{background:#f59e0b}.tl-lb.todo i{background:#94a3b8}.tl-lb.wait i{background:#ef4444}.tl-lb.warn i{background:#d97706}.tl-lb.skip i{border:1.5px solid #94a3b8}
+.tl-lb.grp{font-size:10.5px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.1em;background:var(--paper)}
+.tl-pl{margin:6px 2px;border-radius:99px;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:2;white-space:nowrap;padding:0 8px}
+.tl-pl.ok{background:#e7f8f0;color:#0b8a5e}
+.tl-pl.todo{background:#eef1f6;color:#556274}
+.tl-pl.skip{background:var(--paper);color:var(--mute);border:1px dashed #b6c0cc}
+.tl-pl.wait{background:#fee2e2;color:#b91c1c}
+.tl-pl.warn{background:#fdf0dc;color:#9a5b00}
+.tl-bar{margin:5px 2px;border-radius:8px;background:#f59e0b;color:#fff;display:flex;align-items:center;padding:0 10px;font-size:11.5px;font-weight:600;white-space:nowrap;z-index:2;box-shadow:0 2px 6px #f59e0b55}
+.tl-bar span{margin-left:auto}
+.tl-bar.ol{border-top-left-radius:0;border-bottom-left-radius:0;background:linear-gradient(90deg,#fde7b0,#f59e0b 35%)}
+.tl-bar.or{border-top-right-radius:0;border-bottom-right-radius:0;background:linear-gradient(90deg,#f59e0b 60%,#fde7b0)}
+.tl-bar.ol.or{background:linear-gradient(90deg,#fde7b0,#f59e0b 20%,#f59e0b 80%,#fde7b0)}
+.tl-bar.or span{margin:0 auto}
+.tl-today{position:relative;border-left:2px solid var(--acc);margin-left:50%;z-index:3;pointer-events:none}
+.tl-today::after{content:"Hôm nay";position:absolute;bottom:-16px;margin-left:-20px;white-space:nowrap;font-size:10px;color:var(--acc);font-weight:700}
+.tl-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tl-chips b{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-right:4px}
+.tl-chip{font-size:12.5px;border-radius:99px;padding:3px 11px}
+.tl-chip.ok{background:#e7f8f0;color:#0b8a5e}.tl-chip.wip{background:#fef3c7;color:#92400e}.tl-chip.todo{background:#eef1f6;color:#556274}.tl-chip.wait{background:#fee2e2;color:#b91c1c}.tl-chip.warn{background:#fdf0dc;color:#9a5b00}.tl-chip.skip{border:1px dashed #b6c0cc;color:var(--mute)}
+.cards3.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{max-width:960px;margin:34px auto 0;border:0;border-top:1px solid var(--line)}
 @media (max-width:820px){
  .counts.c4,.counts.c6{grid-template-columns:repeat(2,minmax(0,1fr))}
  .kv{grid-template-columns:1fr}
- .cards3{grid-template-columns:1fr}
+ .cards3,.cards3.c2{grid-template-columns:1fr}
  .board{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
+<section class="tlw" aria-labelledby="tl-title">
+<div class="kicker">Extranet · timeline · cập nhật 21/12/2026</div>
+<h2 class="tl-title" id="tl-title">Extranet Timeline</h2>
+<div class="tl-s" id="tl-sum"></div>
+<div class="tl-card tl-sc"><div class="tl-g" id="tl-g"></div></div>
+<div class="tl-card tl-chips"><b>Chú thích</b>
+  <span class="tl-chip ok">✓ Hoàn thành / Đã có</span>
+  <span class="tl-chip wip">Processing · có hạn xong</span>
+  <span class="tl-chip wait">Đang chờ người khác hoặc thông tin</span>
+  <span class="tl-chip warn">Có vé, còn thiếu</span>
+  <span class="tl-chip todo">Build theo lượt · từ 25/12</span>
+  <span class="tl-chip skip">Chốt không show</span>
+</div>
+</section>
+<hr class="split">
+<script>
+(() => {
+// ===== Dữ liệu timeline: sửa ở đây =====
+// s: ok | wip | wait | warn | todo | skip. wip: end = ngày xong; không có start = mờ bên trái; không có end = mờ bên phải.
+const START = "2026-12-15", DAYS = 27, TODAY = "2026-12-21", BUILD_FROM = "2026-12-25";
+const ROWS = [
+ {g:"Màn trên menu"},
+ {t:"Tổng quan", s:"ok"},
+ {t:"Lịch & Giá", s:"ok"},
+ {t:"Khách sạn", s:"wait", p:"Chờ anh Thành nối Bubble đến DB"},
+ {t:"Hiệu suất kinh doanh", s:"ok"},
+ {t:"Xếp hạng & Đánh giá", s:"wip", end:"2026-12-25"},
+ {t:"Dịch vụ khác", s:"wait", p:"Cần input Kế toán, CSKH 24/7"},
+ {t:"Tài chính", s:"wait", p:"Chờ anh Thành nối Bubble đến DB"},
+ {t:"Tin nhắn", s:"ok"},
+ {t:"Yêu cầu giá", s:"ok"},
+ {g:"Phản hồi sheet · Chung, Tổng quan, Hiệu suất"},
+ {n:1, t:"Việt hoá chỉ số, \"Doanh thu thuần\"", s:"ok"},
+ {n:2, t:"Định nghĩa và công thức cạnh chỉ số", s:"ok"},
+ {n:3, t:"Hiển thị số đầy đủ", s:"ok"},
+ {n:4, t:"RevPAR 6 tháng, tháng gần nhất T-1", s:"ok"},
+ {n:5, t:"Bỏ đường trung bình cụm khỏi RevPAR", s:"ok"},
+ {n:6, t:"Hiệu suất mở sẵn Cả tháng (TM)", s:"ok"},
+ {n:7, t:"Chart Số booking có DoD · WoW · MoM", s:"ok"},
+ {n:8, t:"Bảng doanh thu thuần theo từng kênh", s:"ok"},
+ {n:9, t:"Trạng thái từng kênh (Booking, Agoda, Trip, Expedia)", s:"ok"},
+ {n:10, t:"Target nội bộ không hiện cho khách sạn", s:"skip", p:"Chốt không show"},
+ {g:"Phản hồi sheet · Xếp hạng và Đánh giá"},
+ {n:11, t:"Điểm chi tiết 5 tiêu chí", s:"skip", p:"Chốt không show"},
+ {n:12, t:"Số booking so với lượng review", s:"wip", end:"2026-12-25"},
+ {n:13, t:"Điểm đánh giá theo từng kênh", s:"todo", p:"Build theo lượt"},
+ {g:"Phản hồi sheet · Lịch và Giá"},
+ {n:14, t:"Thời gian cập nhật chính sách giá", s:"todo", p:"Build theo lượt"},
+ {n:15, t:"Giá thu về: cần thêm thông tin gì", s:"wait", p:"Cần thêm thông tin"},
+ {n:16, t:"Yêu cầu giá nhiều hạng phòng cùng lúc", s:"todo", p:"Build theo lượt"},
+ {n:17, t:"Bỏ bắt buộc 1 trong 2 loại giá", s:"wait", p:"Cần thêm thông tin"},
+ {n:18, t:"Ghi chú promo và ngoại lệ cho Account", s:"todo", p:"Build theo lượt"},
+ {n:19, t:"Account chọn bảng giá hiển thị", s:"todo", p:"Build theo lượt"},
+ {n:20, t:"Giá lễ có ngày áp dụng cụ thể", s:"warn", p:"Có vé, còn thiếu"},
+ {n:21, t:"Chuyển quyền duyệt giá cho AIC, đổi nhãn", s:"ok"},
+ {n:22, t:"Lịch theo ngày: giá, số phòng còn, ngày lễ", s:"todo", p:"Build theo lượt"},
+ {n:23, t:"Ô ngày dd/mm/yyyy trong form yêu cầu", s:"todo", p:"Build theo lượt"},
+ {g:"Phản hồi sheet · Đối soát"},
+ {n:24, t:"Màn đối soát: doanh thu, hoa hồng, ngày tiền về, xuất file", s:"todo", p:"Build theo lượt"},
+];
+// ===== Hết phần dữ liệu =====
+const DOW = ["CN","T2","T3","T4","T5","T6","T7"], DAY = 864e5, t0 = Date.parse(START + "T00:00:00Z");
+const col = iso => Math.round((Date.parse(iso + "T00:00:00Z") - t0) / DAY) + 2;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LAST = DAYS + 2, LABEL = 360, g = document.getElementById("tl-g"), out = [];
+g.style.gridTemplateColumns = `${LABEL}px repeat(${DAYS},minmax(30px,1fr))`;
+g.style.minWidth = (LABEL + DAYS * 30) + "px";
+out.push(`<div style="grid-column:1;grid-row:1/3"></div>`);
+const days = []; let mStart = 2, prevM = null;
+for (let i = 0; i < DAYS; i++) {
+  const d = new Date(t0 + i * DAY), m = d.getUTCMonth(); days.push(d);
+  if (prevM !== null && m !== prevM) { out.push(`<div class="tl-m" style="grid-column:${mStart}/${i + 2};grid-row:1">Tháng ${prevM + 1}/${days[i - 1].getUTCFullYear()}</div>`); mStart = i + 2; }
+  prevM = m;
+}
+out.push(`<div class="tl-m" style="grid-column:${mStart}/${LAST};grid-row:1">Tháng ${prevM + 1}/${days[DAYS - 1].getUTCFullYear()}</div>`);
+const todayCol = col(TODAY), lastRow = ROWS.length + 3;
+days.forEach((d, i) => {
+  const w = d.getUTCDay(), we = w === 0 || w === 6, c = i + 2;
+  out.push(`<div class="tl-h${we ? " we" : ""}${c === todayCol ? " td" : ""}" style="grid-column:${c};grid-row:2"><small>${DOW[w]}</small>${d.getUTCDate()}</div>`);
+  if (we) out.push(`<div class="tl-we" style="grid-column:${c};grid-row:3/${lastRow}"></div>`);
+});
+const dd = iso => { const d = new Date(Date.parse(iso + "T00:00:00Z")); return `${DOW[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2,"0")}/${String(d.getUTCMonth()+1).padStart(2,"0")}`; };
+const span = txt => Math.max(3, Math.ceil((txt.length * 6.4 + 22) / 30));
+const counts = {screen:{}, sheet:{}}; let section = "screen";
+ROWS.forEach((r, i) => {
+  const row = i + 3;
+  if (r.g) { section = r.g.startsWith("Phản hồi") ? "sheet" : "screen"; out.push(`<div class="tl-lb grp" style="grid-column:1/-1;grid-row:${row}">${esc(r.g)}</div>`); return; }
+  if (!r.x) counts[section][r.s] = (counts[section][r.s] || 0) + 1;
+  out.push(`<div class="tl-lb ${r.s}" style="grid-column:1;grid-row:${row}"><span class="n">${r.n ?? ""}</span><i></i><span title="${esc(r.t)}">${esc(r.t)}</span></div>`);
+  if (r.s === "wip") {
+    const a = r.start ? col(r.start) : 2, b = r.end ? col(r.end) + 1 : LAST;
+    out.push(`<div class="tl-bar${r.start ? "" : " ol"}${r.end ? "" : " or"}" style="grid-column:${a}/${b};grid-row:${row}"><span>${esc(r.label || "xong " + dd(r.end))}</span></div>`);
+  } else {
+    const txt = r.s === "ok" ? "✓ Hoàn thành" : r.p;
+    const a = r.s === "todo" ? col(BUILD_FROM) : 2;
+    out.push(`<div class="tl-pl ${r.s}" style="grid-column:${a}/${Math.min(LAST, a + span(txt))};grid-row:${row}"${r.s === "todo" ? ` title="Bắt đầu build theo lượt từ ${dd(BUILD_FROM)}"` : ""}>${esc(txt)}</div>`);
+  }
+});
+out.push(`<div class="tl-today" style="grid-column:${todayCol};grid-row:3/${lastRow}"></div>`);
+g.innerHTML = out.join("");
+const sc = counts.screen, sh = counts.sheet;
+document.getElementById("tl-sum").innerHTML =
+  `<a href="#lo-trinh">Xem dạng danh sách ↓</a> · 9 màn: ${sc.ok||0} hoàn thành · ${sc.wip||0} đang làm · ${sc.wait||0} đang chờ` +
+  ` · 24 việc từ sheet: ${sh.ok||0} đã có · ${sh.wip||0} processing · ${sh.warn||0} có vé còn thiếu · ${sh.wait||0} cần thêm thông tin · ${sh.skip||0} chốt không show · ${sh.todo||0} build theo lượt từ ${dd(BUILD_FROM)}` +
+  ` · thanh nhạt dần = chưa có mốc bắt đầu / kết thúc`;
+})();
+</script>
 <div class="wrap">
 
-<div class="kicker">Extranet · production · cập nhật 21/12/2026</div>
+<div class="kicker" id="lo-trinh">Extranet · production · cập nhật 21/12/2026</div>
 <h1>Lộ trình production · Extranet</h1>
 <p class="sub">Bấm vào từng mục để xem chi tiết. Trạng thái lấy từ production (chỉ đọc, khách sạn 9Trip Stay), bảng vé ngày 18/12 và xác nhận của anh. Mục tiêu và số đo là đề xuất.</p>
 
@@ -119,7 +268,6 @@ details summary .t{flex:1 1 260px;min-width:0}
 
 <h2>Mốc gần nhất</h2>
 <div class="rows">
-  <div class="row"><span>Thẻ xem trước link (FEAT-1218-0001)</span><span class="m">đang làm · chưa có ngày ước tính</span></div>
   <div class="row"><span>Đã chốt 3 quyết định (Khách sạn, Tài chính, Xếp hạng &amp; Đánh giá)</span><span class="m">Khách sạn, Tài chính chờ anh Thành nối Bubble đến DB · Xếp hạng processing, dự kiến xong 25/12</span></div>
   <div class="row"><span>Xác nhận 5 màn có dữ liệu trên production</span><span class="m">5 / 5 đã xác nhận</span></div>
 </div>
@@ -135,7 +283,7 @@ details summary .t{flex:1 1 260px;min-width:0}
   <div class="body">
     <p><b>Đã chốt:</b> Extranet thay thế hoàn toàn Zalo cho việc làm với Account Team.</p>
     <p><b>Đã có:</b> Tin nhắn, Yêu cầu giá (có chuỗi duyệt Account Team), nút Thêm hạng phòng ở Lịch &amp; Giá.</p>
-    <p><b>Còn thiếu:</b> màn Khách sạn (hồ sơ, hạng phòng, ảnh) đang chờ anh Thành nối Bubble đến DB. Thẻ xem trước link cho Tin nhắn theo dõi riêng ở M2.</p>
+    <p><b>Còn thiếu:</b> màn Khách sạn (hồ sơ, hạng phòng, ảnh) đang chờ anh Thành nối Bubble đến DB.</p>
     <p><b>Đo bằng:</b> tỷ lệ trao đổi giá và hạng phòng xử lý trên Extranet thay cho Zalo (đề xuất).</p>
   </div>
 </details>
@@ -168,7 +316,7 @@ details summary .t{flex:1 1 260px;min-width:0}
 </details>
 
 <h2>Mục tiêu đo được</h2>
-<div class="cards3">
+<div class="cards3 c2">
   <div class="mcard">
     <span class="k">M1</span>
     <h3>Menu không còn mục trống hoặc số mẫu</h3>
@@ -182,15 +330,6 @@ details summary .t{flex:1 1 260px;min-width:0}
   </div>
   <div class="mcard">
     <span class="k">M2</span>
-    <h3>Khách gửi link thấy thẻ xem trước đúng mẫu</h3>
-    <div class="now">0 / 3 tiêu chí: QA đạt · người nhận thấy thẻ · tải lại vẫn còn</div>
-    <div class="bar"><i style="width:0%"></i></div>
-    <ul>
-      <li>FEAT-1218-0001 · backlog</li>
-    </ul>
-  </div>
-  <div class="mcard">
-    <span class="k">M3</span>
     <h3>Xác nhận kiểm đủ 5 màn có dữ liệu</h3>
     <div class="now">5 / 5 đã xác nhận trên production</div>
     <div class="bar"><i style="width:100%"></i></div>
@@ -215,7 +354,7 @@ details summary .t{flex:1 1 260px;min-width:0}
   <summary>Lịch &amp; Giá <span class="pill p-ok">hoàn thành</span></summary>
   <div class="body">
     <p>Lịch tháng, lọc hạng phòng, nút Thêm hạng phòng đã hiện.</p>
-    <p class="m">Đã kiểm đủ trên production (M3).</p>
+    <p class="m">Đã kiểm đủ trên production (M2).</p>
   </div>
 </details>
 <details>
@@ -253,15 +392,14 @@ details summary .t{flex:1 1 260px;min-width:0}
 <details>
   <summary>Tin nhắn <span class="pill p-ok">hoàn thành</span></summary>
   <div class="body">
-    <p>Hội thoại 1-1, nhóm chat, đính kèm, thả tim, chuông, panel thông tin: có theo bảng vé. Đã kiểm đủ trên production (M3).</p>
-    <p class="m">Thẻ xem trước link (FEAT-1218-0001) là việc bổ sung, theo dõi riêng ở M2.</p>
+    <p>Hội thoại 1-1, nhóm chat, đính kèm, thả tim, chuông, panel thông tin: có theo bảng vé. Đã kiểm đủ trên production (M2).</p>
   </div>
 </details>
 <details>
   <summary>Yêu cầu giá <span class="pill p-ok">hoàn thành</span></summary>
   <div class="body">
     <p>Tab trạng thái và chuỗi duyệt Account Team đã hiện.</p>
-    <p class="m">Đã kiểm đủ trên production (M3).</p>
+    <p class="m">Đã kiểm đủ trên production (M2).</p>
   </div>
 </details>
 <p class="note">Đăng nhập và Phân quyền không nằm trên menu nên không đếm trong 9 màn.</p>
@@ -417,8 +555,7 @@ details summary .t{flex:1 1 260px;min-width:0}
 <h2>Theo vòng làm việc (ví dụ)</h2>
 <div class="tblw"><table>
   <tr><th>Mục tiêu</th><th>Đang làm</th><th>Kế tiếp</th><th>Sau đó</th></tr>
-  <tr><td><b>Thẻ xem trước link</b> · M2</td><td>FEAT-1218-0001 · backlog, chờ dev nhận</td><td>Kiểm lại trên tin thật khi dev xong</td><td>—</td></tr>
-  <tr><td><b>Xác nhận 5 màn</b> · M3</td><td>Đã xác nhận đủ 5 / 5 màn</td><td>—</td><td>—</td></tr>
+  <tr><td><b>Xác nhận 5 màn</b> · M2</td><td>Đã xác nhận đủ 5 / 5 màn</td><td>—</td><td>—</td></tr>
   <tr><td><b>Dọn menu</b> · M1</td><td>Xếp hạng &amp; Đánh giá: processing, dự kiến xong 25/12</td><td>Anh Thành nối Bubble đến DB cho Khách sạn, Tài chính</td><td>Xếp hạng &amp; Đánh giá lên số thật</td></tr>
   <tr><td><b>Marketing / dịch vụ khác</b></td><td>Dịch vụ khác 1 / 3 · cần input thông tin Kế toán và CSKH 24/7</td><td>Tư vấn &amp; CSKH và Kế toán (sắp có)</td><td>Kiểm lại spec pipeline lead (FEAT-1120-0007)</td></tr>
 </table></div>
@@ -428,7 +565,6 @@ details summary .t{flex:1 1 260px;min-width:0}
 <div class="board">
   <div class="col">
     <h3>Now</h3>
-    <div class="chip doing"><b>FEAT-1218-0001</b>Thẻ xem trước link · backlog</div>
     <div class="chip proc"><b>Xếp hạng &amp; Đánh giá</b>Processing · dự kiến xong 25/12</div>
     <div class="chip doing"><b>Dịch vụ khác</b>Cần input thông tin Kế toán và CSKH 24/7</div>
     <div class="chip dec"><b>Khách sạn · Tài chính</b>Chờ anh Thành nối Bubble đến DB</div>
@@ -451,7 +587,7 @@ details summary .t{flex:1 1 260px;min-width:0}
   <ul class="list">
     <li><b>Sản phẩm:</b> số thật, nội dung đã chốt, không còn chữ "đang được xây dựng" hay số mẫu trên màn.</li>
     <li><b>Vận hành:</b> đã kiểm trên production, không có lỗi mới trên console, có người nhận lỗi.</li>
-    <li><b>Hỗ trợ:</b> đội hỗ trợ biết tính năng mới và giới hạn của nó (ví dụ tin cũ không có thẻ).</li>
+    <li><b>Hỗ trợ:</b> đội hỗ trợ biết tính năng mới và giới hạn của nó.</li>
   </ul>
 </div>
 
