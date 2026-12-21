@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 :root{--bg:#F4F7F7;--paper:#FFF;--sunk:#EBF0F0;--ink:#111A1D;--mute:#5F6F73;--line:#DCE4E4;
- --acc:#1F7A52;--acc-soft:#E5F3EC;--ok:#0B7A48;--ok-soft:#E4F2EA;--hold:#A8761C;--hold-soft:#F8EFDE;
+ --acc:#1F7A52;--acc-soft:#E5F3EC;--ok:#0B7A48;--ok-soft:#E4F2EA;--hold:#A8761C;--hold-soft:#F8EFDE;--no:#B3372C;--no-soft:#F9E3E0;--proc:#2F5FB3;--proc-soft:#E6EEFA;
  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#8B9A9E;--line:#263133;--acc:#4FB382;--acc-soft:#14271E;--ok:#3FC084;--ok-soft:#0F281D;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#8B9A9E;--line:#263133;--acc:#4FB382;--acc-soft:#14271E;--ok:#3FC084;--ok-soft:#0F281D;--hold:#DDAC55;--hold-soft:#241C0C;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#8B9A9E;--line:#263133;--acc:#4FB382;--acc-soft:#14271E;--ok:#3FC084;--ok-soft:#0F281D;--hold:#DDAC55;--hold-soft:#241C0C;--no:#FF7B6C;--no-soft:#2A1412;--proc:#7EA6F0;--proc-soft:#14203A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1113;--paper:#131A1D;--sunk:#1A2326;--ink:#EEF3F3;--mute:#8B9A9E;--line:#263133;--acc:#4FB382;--acc-soft:#14271E;--ok:#3FC084;--ok-soft:#0F281D;--hold:#DDAC55;--hold-soft:#241C0C;--no:#FF7B6C;--no-soft:#2A1412;--proc:#7EA6F0;--proc-soft:#14203A;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
 .wrap{max-width:960px;margin:0 auto;min-width:0}
@@ -72,7 +72,28 @@ tr:last-child td{border-bottom:0}
 .chip.none{border-style:dashed;color:var(--mute);background:transparent}
 .checks{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .list{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px}
+.count.no b{color:var(--no)}
+.count.proc b{color:var(--proc)}
+.count.skip b{color:var(--mute)}
+.counts.c6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-proc{background:var(--proc-soft);color:var(--proc)}
+.p-skip{background:var(--sunk);color:var(--mute);text-decoration:none}
+.chip.proc{border-color:var(--proc);background:var(--proc-soft)}
+.counts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.p-no{background:var(--no-soft);color:var(--no)}
+.p-chk{background:var(--sunk);color:var(--ink);border:1px dashed var(--mute)}
+.grp{font-size:12px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:20px 0 2px}
+details summary .n{font-family:var(--mono);font-size:12px;color:var(--mute);margin-right:8px}
+details summary .t{flex:1 1 260px;min-width:0}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;margin:0}
+.kv dt{color:var(--mute);font-size:13px}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.wave{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;margin:22px 0 8px}
+.wave h3{margin:0;font-size:15.5px}
+.wave span{font-size:13px;color:var(--mute)}
 @media (max-width:820px){
+ .counts.c4,.counts.c6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kv{grid-template-columns:1fr}
  .cards3{grid-template-columns:1fr}
  .board{grid-template-columns:1fr}
 }
@@ -81,14 +102,15 @@ tr:last-child td{border-bottom:0}
 <body>
 <div class="wrap">
 
-<div class="kicker">Extranet · production · cập nhật 18/12/2026</div>
+<div class="kicker">Extranet · production · cập nhật 21/12/2026</div>
 <h1>Lộ trình production · Extranet</h1>
 <p class="sub">Bấm vào từng mục để xem chi tiết. Trạng thái lấy từ production (chỉ đọc, khách sạn 9Trip Stay), bảng vé ngày 18/12 và xác nhận của anh. Mục tiêu và số đo là đề xuất.</p>
 
-<div class="counts">
+<div class="counts c4">
   <div class="count ok"><b>5</b><span>Hoàn thành</span></div>
-  <div class="count doing"><b>2</b><span>Đang làm</span></div>
-  <div class="count dec"><b>2</b><span>Chờ dữ liệu</span></div>
+  <div class="count proc"><b>1</b><span>Processing · dự kiến xong 25/12</span></div>
+  <div class="count doing"><b>1</b><span>Cần input thông tin</span></div>
+  <div class="count dec"><b>2</b><span>Chờ anh Thành nối Bubble đến DB</span></div>
 </div>
 <div class="progress">
   <div class="lbl">Màn đã xong: <b>5 / 9</b></div>
@@ -98,14 +120,14 @@ tr:last-child td{border-bottom:0}
 <h2>Mốc gần nhất</h2>
 <div class="rows">
   <div class="row"><span>Thẻ xem trước link (FEAT-1218-0001)</span><span class="m">đang làm · chưa có ngày ước tính</span></div>
-  <div class="row"><span>Đã chốt 3 quyết định (Khách sạn, Tài chính, Xếp hạng &amp; Đánh giá)</span><span class="m">Khách sạn, Tài chính đợi nối MCP Bubble · Xếp hạng đang EDA</span></div>
+  <div class="row"><span>Đã chốt 3 quyết định (Khách sạn, Tài chính, Xếp hạng &amp; Đánh giá)</span><span class="m">Khách sạn, Tài chính chờ anh Thành nối Bubble đến DB · Xếp hạng processing, dự kiến xong 25/12</span></div>
   <div class="row"><span>Xác nhận 5 màn có dữ liệu trên production</span><span class="m">5 / 5 đã xác nhận</span></div>
 </div>
 
 <h2>Đầu ra sản phẩm</h2>
 <div class="draft">
   <div class="k">Nháp · chưa chốt</div>
-  <p>Lifrooms Extranet tồn tại để khách sạn xem doanh thu thật, làm việc với Account Team ở một nơi thay thế hoàn toàn Zalo, và thấy số liệu, báo cáo, dashboard đủ hơn các kênh OTA. Lifrooms thu tiền API, và dữ liệu API dùng để làm dashboard cho khách sạn. Mọi thứ được đo để chuyển khách sạn từ quan tâm sang trả tiền.</p>
+  <p>Lifrooms Extranet tồn tại để khách sạn xem doanh thu thật, làm việc với Account Team ở một nơi thay thế hoàn toàn Zalo, và thấy số liệu, báo cáo, dashboard đủ hơn các kênh OTA. Mọi thứ được đo để chuyển khách sạn từ quan tâm sang trả tiền.</p>
 </div>
 
 <details open>
@@ -113,7 +135,7 @@ tr:last-child td{border-bottom:0}
   <div class="body">
     <p><b>Đã chốt:</b> Extranet thay thế hoàn toàn Zalo cho việc làm với Account Team.</p>
     <p><b>Đã có:</b> Tin nhắn, Yêu cầu giá (có chuỗi duyệt Account Team), nút Thêm hạng phòng ở Lịch &amp; Giá.</p>
-    <p><b>Còn thiếu:</b> màn Khách sạn (hồ sơ, hạng phòng, ảnh) đang đợi nối MCP dữ liệu từ Bubble. Thẻ xem trước link cho Tin nhắn theo dõi riêng ở M2.</p>
+    <p><b>Còn thiếu:</b> màn Khách sạn (hồ sơ, hạng phòng, ảnh) đang chờ anh Thành nối Bubble đến DB. Thẻ xem trước link cho Tin nhắn theo dõi riêng ở M2.</p>
     <p><b>Đo bằng:</b> tỷ lệ trao đổi giá và hạng phòng xử lý trên Extranet thay cho Zalo (đề xuất).</p>
   </div>
 </details>
@@ -136,15 +158,6 @@ tr:last-child td{border-bottom:0}
   </div>
 </details>
 <details>
-  <summary>Thu tiền API để làm dashboard cho khách sạn <span class="pill p-dec">còn mở: cách tính tiền</span></summary>
-  <div class="body">
-    <p><b>Theo PM:</b> thu tiền API là để làm dashboard cho khách sạn.</p>
-    <p><b>Đã có:</b> sidebar có "Gói dịch vụ: Tiêu chuẩn", nên khái niệm gói đã có. Màn Tài chính đang đợi nối MCP dữ liệu từ Bubble.</p>
-    <p><b>Còn mở:</b> cách tính tiền API (theo gói hay theo kết nối), và gói nào có API. Trước đó anh chọn theo gói, nhưng giờ anh thấy chưa rõ nên để mở.</p>
-    <p><b>Đo bằng:</b> số khách sạn trả tiền API và doanh thu API mỗi tháng (đề xuất).</p>
-  </div>
-</details>
-<details>
   <summary>Marketing / dịch vụ khác: chuyển đổi lead thành khách trả tiền <span class="pill p-ok">đã chốt</span></summary>
   <div class="body">
     <p><b>Đã chốt:</b> chuyển đổi là lead thành khách trả tiền.</p>
@@ -163,8 +176,8 @@ tr:last-child td{border-bottom:0}
     <div class="bar"><i style="width:0%"></i></div>
     <ul>
       <li>Đã chốt 3 quyết định</li>
-      <li>Khách sạn, Tài chính: đợi nối MCP dữ liệu từ Bubble</li>
-      <li>Xếp hạng &amp; Đánh giá: đang EDA dữ liệu, build dần</li>
+      <li>Khách sạn, Tài chính: chờ anh Thành nối Bubble đến DB</li>
+      <li>Xếp hạng &amp; Đánh giá: processing, dự kiến xong 25/12</li>
     </ul>
   </div>
   <div class="mcard">
@@ -206,9 +219,9 @@ tr:last-child td{border-bottom:0}
   </div>
 </details>
 <details>
-  <summary>Khách sạn <span class="pill p-dec">chờ dữ liệu</span></summary>
+  <summary>Khách sạn <span class="pill p-dec">chờ anh Thành nối Bubble đến DB</span></summary>
   <div class="body">
-    <p>Đợi nối MCP dữ liệu từ Bubble.</p>
+    <p>Chờ anh Thành nối Bubble đến DB.</p>
   </div>
 </details>
 <details>
@@ -219,21 +232,22 @@ tr:last-child td{border-bottom:0}
   </div>
 </details>
 <details>
-  <summary>Xếp hạng &amp; Đánh giá <span class="pill p-doing">đang làm</span></summary>
+  <summary>Xếp hạng &amp; Đánh giá <span class="pill p-proc">Processing · dự kiến xong 25/12</span></summary>
   <div class="body">
-    <p>Đang EDA dữ liệu, build dần.</p>
+    <p>Đang EDA dữ liệu, build dần. Dự kiến xong 25/12.</p>
   </div>
 </details>
 <details>
-  <summary>Dịch vụ khác <span class="pill p-doing">đang làm · 1 / 3</span></summary>
+  <summary>Dịch vụ khác <span class="pill p-doing">cần input thông tin dịch vụ Kế toán và CSKH 24/7</span></summary>
   <div class="body">
-    <p>Quảng cáo có chi tiết. Tư vấn &amp; CSKH 24/7 và Kế toán trọn gói ghi "sắp có".</p>
+    <p>Đang có 1 / 3: Quảng cáo có chi tiết. Tư vấn &amp; CSKH 24/7 và Kế toán trọn gói ghi "sắp có".</p>
+    <p><b>Cần input:</b> thông tin dịch vụ Kế toán và CSKH 24/7.</p>
   </div>
 </details>
 <details>
-  <summary>Tài chính <span class="pill p-dec">chờ dữ liệu</span></summary>
+  <summary>Tài chính <span class="pill p-dec">chờ anh Thành nối Bubble đến DB</span></summary>
   <div class="body">
-    <p>Đợi nối MCP dữ liệu từ Bubble.</p>
+    <p>Chờ anh Thành nối Bubble đến DB.</p>
   </div>
 </details>
 <details>
@@ -252,14 +266,161 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="note">Đăng nhập và Phân quyền không nằm trên menu nên không đếm trong 9 màn.</p>
 
+<h2>Phản hồi từ sheet · 24 việc</h2>
+<p class="sub">Đối chiếu 24 dòng phản hồi trong tab "Lifrooms Extranet" của sheet với vé Extranet trên devboard, ngày 21/12/2026. Trạng thái lấy từ devboard (đã deploy hay chưa, QA đạt hay chưa). Các mục giao diện chưa kiểm trên màn.</p>
+<div class="counts c6">
+  <div class="count ok"><b>10</b><span>Đã có</span></div>
+  <div class="count proc"><b>1</b><span>Processing · dự kiến xong 25/12</span></div>
+  <div class="count dec"><b>1</b><span>Có vé nhưng còn thiếu</span></div>
+  <div class="count doing"><b>2</b><span>Cần thêm thông tin trước khi process</span></div>
+  <div class="count skip"><b>2</b><span>Chốt không show</span></div>
+  <div class="count no"><b>8</b><span>Chưa có vé</span></div>
+</div>
+
+<div class="grp">Chung và Tổng quan · Hiệu suất kinh doanh</div>
+<details>
+  <summary><span class="t"><span class="n">1</span>Việt hoá chỉ số: Net GMV, RevPAR, ADR, OCC; "Doanh thu ròng" đổi thành "Doanh thu thuần"</span> <span class="pill p-ok">Đã có</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>BUG-1214-0003, IMP-1216-0001 (đã deploy)</dd><dt>Production</dt><dd>Đã đổi tên ở mọi nơi</dd><dt>Còn thiếu</dt><dd>—</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">2</span>Định nghĩa và công thức ngay cạnh chỉ số, không để trong Trợ giúp</span> <span class="pill p-ok">Đã có</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>FEAT-1217-0001, FEAT-1201-0001 (đã deploy)</dd><dt>Production</dt><dd>Có dấu ⓘ mở định nghĩa và công thức trên thẻ KPI</dd><dt>Còn thiếu</dt><dd>—</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">3</span>Hiển thị số đầy đủ, không rút gọn kiểu 1 tr đ</span> <span class="pill p-ok">Đã có</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>BUG-1217-0001 (đã deploy)</dd><dt>Production</dt><dd>Trục số tiền trên biểu đồ hiện đủ số</dd><dt>Còn thiếu</dt><dd>Sheet viết "bảng thì rút gọn đơn vị đ" nhưng ghi chú dưới lại viết "show toàn bộ số". Anh chốt bảng dùng kiểu nào.</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">4</span>Biểu đồ RevPAR 6 tháng, tháng gần nhất là T-1</span> <span class="pill p-ok">Đã có</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>IMP-1216-0005 (đã deploy)</dd><dt>Production</dt><dd>Kết thúc ở tháng trước</dd><dt>Còn thiếu</dt><dd>—</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">5</span>Bỏ đường trung bình cụm khỏi biểu đồ RevPAR</span> <span class="pill p-ok">Đã có</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>IMP-1216-0005 (đã deploy)</dd><dt>Production</dt><dd>Đã bỏ</dd><dt>Còn thiếu</dt><dd>—</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">6</span>Hiệu suất mở sẵn chỉ số Cả tháng (TM), không mở MTD</span> <span class="pill p-ok">Đã có</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>IMP-1217-0001 (đã deploy)</dd><dt>Production</dt><dd>Mở sẵn TM</dd><dt>Còn thiếu</dt><dd>—</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">7</span>Chart Số booking (NoB) có nút DoD · WoW · MoM</span> <span class="pill p-ok">Đã có</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>FEAT-1217-0002 (khung), FEAT-1217-0003 (số). Đã deploy, chưa xác nhận QA. Vé mới IMP-1221-0001 (inbox, chờ anh duyệt) thay phần đếm NoB</dd><dt>Production</dt><dd>Có khung, nút và số</dd><dt>Còn thiếu</dt><dd>—</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">8</span>Bảng doanh thu thuần theo từng kênh dưới thẻ "Kênh đặt phòng"</span> <span class="pill p-ok">Đã có</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>FEAT-1217-0004 (đã deploy, chưa QA); BUG-1217-0003 (đã deploy). Vé mới IMP-1221-0001 (inbox, chờ anh duyệt) thay phần kênh</dd><dt>Production</dt><dd>Bảng có. Dùng cùng danh sách kênh với thẻ. Thẻ chỉ hiện 6 kênh nhưng tổng tính trên mọi kênh.</dd><dt>Còn thiếu</dt><dd>—</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">9</span>Trạng thái từng kênh (Booking, Agoda, Trip, Expedia): đã live, đang chờ, thiếu gì, hạn chót</span> <span class="pill p-ok">Đã có</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>Không có vé</dd><dt>Production</dt><dd>Đã có</dd><dt>Còn thiếu</dt><dd>—</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">10</span>Target nội bộ không hiện cho khách sạn</span> <span class="pill p-skip">Chốt không show</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>Không có vé (sheet ghi Done)</dd><dt>Production</dt><dd>Không hiện target cho khách sạn</dd><dt>Còn thiếu</dt><dd>—</dd></dl></div>
+</details>
+<div class="grp">Xếp hạng và Đánh giá</div>
+<details>
+  <summary><span class="t"><span class="n">11</span>Điểm chi tiết: sạch sẽ, vị trí, nhân viên, tiện nghi, đánh giá tiền</span> <span class="pill p-skip">Chốt không show</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>Không có vé</dd><dt>Production</dt><dd>Chỉ có điểm tổng, do Account kéo tay</dd><dt>Còn thiếu</dt><dd>— (đã chốt không hiện điểm chi tiết)</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">12</span>Số booking so với lượng review</span> <span class="pill p-proc">Processing · dự kiến xong 25/12</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>FEAT-1111-0005 (đã deploy, QA đạt)</dd><dt>Production</dt><dd>Khung biểu đồ với số mẫu, nhãn "dữ liệu đang được cập nhật"</dd><dt>Còn thiếu</dt><dd>Thay số mẫu bằng số thật, dự kiến xong 25/12.</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">13</span>Điểm đánh giá theo từng kênh</span> <span class="pill p-no">Chưa có vé</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>Không có vé</dd><dt>Production</dt><dd>Chưa có</dd><dt>Còn thiếu</dt><dd>Sheet ghi chờ kết nối DB. Dữ liệu điểm đang gom theo kênh OTA và tuần; cần vé mới.</dd></dl></div>
+</details>
+<div class="grp">Lịch và Giá</div>
+<details>
+  <summary><span class="t"><span class="n">14</span>Thời gian cập nhật chính sách giá, để đối chiếu với ngày đặt của từng booking</span> <span class="pill p-no">Chưa có vé</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>Không có vé. FEAT-1115-0005 là kỳ áp dụng, khác mục này</dd><dt>Production</dt><dd>Chưa có</dd><dt>Còn thiếu</dt><dd>Vé mới nhỏ: lưu và hiện thời điểm cập nhật.</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">15</span>Giá thu về: còn cần thêm thông tin gì</span> <span class="pill p-doing">Cần thêm thông tin trước khi process</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>FEAT-1115-0003, FEAT-1118-0005 (đã deploy, QA đạt)</dd><dt>Production</dt><dd>Có dòng giá thu về và tự tính waterfall theo kênh</dd><dt>Còn thiếu</dt><dd>Anh cho biết thêm thông tin nào. Nếu không có gì thêm, dòng này đóng.</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">16</span>Yêu cầu giá nhiều hạng phòng cùng lúc</span> <span class="pill p-no">Chưa có vé</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>FEAT-1113-0002 (đã deploy, chưa QA đạt)</dd><dt>Production</dt><dd>Form chỉ chọn 1 hạng phòng. Danh sách hạng lấy theo tháng đang xem, nên tháng chưa có giá thì danh sách trống.</dd><dt>Còn thiếu</dt><dd>Vé mới: chọn nhiều hạng trong một yêu cầu, và lấy danh sách hạng không phụ thuộc tháng.</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">17</span>Bỏ bắt buộc nhập ít nhất 1 trong 2 loại giá khi gửi yêu cầu</span> <span class="pill p-doing">Cần thêm thông tin trước khi process</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>FEAT-1118-0005 (đã deploy, QA đạt 19/11, chốt "ít nhất 1 trong 2")</dd><dt>Production</dt><dd>Vẫn bắt buộc 1 trong 2</dd><dt>Còn thiếu</dt><dd>Sheet ghi "chỉ cần gửi, team sẽ đề xuất", nên đảo quyết định ngày 18/11. Xem Câu 2.</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">18</span>Ghi chú để Account ghi promo và ngoại lệ</span> <span class="pill p-no">Chưa có vé</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>Không có vé</dd><dt>Production</dt><dd>Chỉ có ghi chú của khách sạn khi gửi yêu cầu</dd><dt>Còn thiếu</dt><dd>Vé mới nhỏ.</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">19</span>Account chọn bảng giá hiển thị phía khách sạn</span> <span class="pill p-no">Chưa có vé</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>Không có vé</dd><dt>Production</dt><dd>Chưa có</dd><dt>Còn thiếu</dt><dd>Vé mới vừa.</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">20</span>Giá lễ có ngày áp dụng cụ thể</span> <span class="pill p-dec">Có vé, còn thiếu</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>FEAT-1115-0001 (đã deploy, QA đạt): tách giá lễ</dd><dt>Production</dt><dd>Có nhóm giá lễ, chưa có ngày</dd><dt>Còn thiếu</dt><dd>Thêm danh sách ngày lễ áp dụng cho từng hạng.</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">21</span>Chuyển quyền duyệt giá cho AIC (bỏ 2 lớp Account và AL); đổi nhãn "duyệt" thành "chờ xác nhận / điều chỉnh"</span> <span class="pill p-ok">Đã có</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>FEAT-1216-0001, IMP-1216-0002, IMP-1216-0003 (đã deploy); IMP-1216-0006 (đã deploy, chưa QA đạt)</dd><dt>Production</dt><dd>Duyệt theo AIC của khách sạn. Khách sạn thấy "Chờ xử lý" và "Đã điều chỉnh".</dd><dt>Còn thiếu</dt><dd>Xác nhận QA cho nhãn phía khách sạn (IMP-1216-0006).</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">22</span>Lịch theo ngày: giá bán, giá thu về, số phòng còn theo từng hạng, đánh dấu ngày lễ</span> <span class="pill p-no">Chưa có vé</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>Không có vé. FEAT-1115-0004 chỉ là chọn ngày trong tuần và cuối tuần</dd><dt>Production</dt><dd>Tab hiện là bảng chính sách giá, chưa phải lịch</dd><dt>Còn thiếu</dt><dd>Cần spec trước. Chưa rõ nguồn số phòng còn theo từng ngày.</dd></dl></div>
+</details>
+<details>
+  <summary><span class="t"><span class="n">23</span>Ô chọn ngày trong form yêu cầu đổi từ mm/dd/yyyy sang dd/mm/yyyy</span> <span class="pill p-no">Chưa có vé</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>Không có vé</dd><dt>Production</dt><dd>Đang hiện mm/dd/yyyy</dd><dt>Còn thiếu</dt><dd>Vé mới nhỏ.</dd></dl></div>
+</details>
+<div class="grp">Đối soát</div>
+<details>
+  <summary><span class="t"><span class="n">24</span>Màn đối soát: doanh thu theo kênh, hoa hồng, ngày tiền về, xuất Excel hoặc PDF</span> <span class="pill p-no">Chưa có vé</span></summary>
+  <div class="body"><dl class="kv"><dt>Vé</dt><dd>Không có vé nội dung. IMP-1217-0003 chỉ chuyển lối vào đối soát trên điện thoại</dd><dt>Production</dt><dd>Có lối vào đối soát trên thanh điều hướng. Nội dung màn chưa có spec.</dd><dt>Còn thiếu</dt><dd>Viết spec nội dung trước. Phụ thuộc thông tin thanh toán từ kênh (tab Account và BD).</dd></dl></div>
+</details>
+
+<h3 class="grp" style="margin-top:26px">Cần thêm thông tin trước khi process</h3>
+<div class="rows">
+  <div class="row"><span>Câu 2 · Yêu cầu giá có bắt buộc nhập giá không</span><span class="m">còn mở · đề xuất bỏ hẳn, bắt buộc có ghi chú</span></div>
+  <div class="row"><span>Bảng hiển thị số đầy đủ hay rút gọn (mục 3) · thêm thông tin cho giá thu về (mục 15)</span><span class="m">còn mở</span></div>
+</div>
+
+<h2>Plan build cho 24 việc</h2>
+<p class="sub">Cỡ việc: nhỏ, vừa, lớn. Các vé mới trong plan chưa tạo, chờ anh duyệt.</p>
+<div class="wave"><h3>Đợt 1 · Đã chốt nhưng production chưa khớp</h3><span>mỗi việc là một vé nhỏ hoặc vừa</span></div>
+<div class="tblw"><table>
+  <tr><th>#</th><th>Việc</th><th>Vé</th><th>Cỡ</th><th>Phụ thuộc</th></tr>
+  <tr><td>1.1</td><td>Bỏ bắt buộc 1 trong 2 giá khi gửi yêu cầu (theo Câu 2)</td><td>Vé mới, nối FEAT-1118-0005</td><td>Nhỏ</td><td>Câu 2</td></tr>
+  <tr><td>1.2</td><td>Ô ngày dd/mm/yyyy trong form yêu cầu</td><td>Vé mới</td><td>Nhỏ</td><td>—</td></tr>
+  <tr><td>1.3</td><td>Ghi chú promo và ngoại lệ cho Account</td><td>Vé mới</td><td>Nhỏ</td><td>—</td></tr>
+  <tr><td>1.4</td><td>Giá lễ theo danh sách ngày cụ thể</td><td>Vé mới, nối FEAT-1115-0001</td><td>Nhỏ đến vừa</td><td>—</td></tr>
+  <tr><td>1.5</td><td>Hiện thời điểm cập nhật chính sách giá</td><td>Vé mới</td><td>Nhỏ</td><td>—</td></tr>
+  <tr><td>1.6</td><td>Yêu cầu nhiều hạng phòng một lần gửi; danh sách hạng không phụ thuộc tháng</td><td>Nối FEAT-1113-0002 hoặc vé mới</td><td>Vừa</td><td>—</td></tr>
+  <tr><td>1.7</td><td>Account chọn bảng giá hiển thị phía khách sạn</td><td>Vé mới</td><td>Vừa</td><td>—</td></tr>
+  <tr><td>1.8</td><td>QA đóng các vé đã deploy chưa xác nhận (FEAT-1113-0002, FEAT-1115-0005, IMP-1216-0006, IMP-1217-0003)</td><td>QA</td><td>Vừa</td><td>Tài khoản khách sạn trên staging</td></tr>
+</table></div>
+<div class="wave"><h3>Đợt 2 · Màn mới, cần spec trước</h3><span>viết spec trước, build sau</span></div>
+<div class="tblw"><table>
+  <tr><th>#</th><th>Việc</th><th>Vé</th><th>Cỡ</th><th>Phụ thuộc</th></tr>
+  <tr><td>2.1</td><td>Đối soát: spec nội dung (cột, hoa hồng, ngày tiền về, Excel và PDF), rồi build</td><td>Vé mới, spec trước</td><td>Lớn</td><td>Thông tin thanh toán từ kênh</td></tr>
+  <tr><td>2.2</td><td>Lịch theo ngày: giá bán, giá thu về, số phòng còn, ngày lễ</td><td>Vé mới, spec trước</td><td>Lớn</td><td>Nguồn số phòng còn theo ngày</td></tr>
+  <tr><td>2.3</td><td>Xác nhận trên production: thẻ kênh có tên ngoài OTA, nội dung đối soát</td><td>Kiểm, không cần vé</td><td>Nhỏ</td><td>QA testing</td></tr>
+</table></div>
+<div class="wave"><h3>Đợt 3 · Chờ dữ liệu và kết nối DB</h3><span>không làm được cho đến khi dữ liệu chảy</span></div>
+<div class="tblw"><table>
+  <tr><th>#</th><th>Việc</th><th>Vé</th><th>Cỡ</th><th>Phụ thuộc</th></tr>
+  <tr><td>3.1</td><td>Số booking so với review: thay số mẫu bằng số thật · <b>Processing, dự kiến xong 25/12</b></td><td>Nối FEAT-1111-0005</td><td>Vừa</td><td>Định nghĩa tổng booking trước live; kết nối DB</td></tr>
+  <tr><td>3.2</td><td>Điểm theo từng kênh (điểm chi tiết 5 tiêu chí đã chốt không show)</td><td>Vé mới</td><td>Vừa</td><td>Dữ liệu điểm theo kênh; 15 khách sạn live thiếu review</td></tr>
+  <tr><td>3.3</td><td>Kết nối DB ổn định</td><td>Ngoài code</td><td>—</td><td>—</td></tr>
+</table></div>
+<p class="note">Tab Account &amp; BD (15 dòng, thuộc CMS và email CMS) không thuộc Extranet nên không đưa vào đây.</p>
+
 <h2>Theo vòng làm việc (ví dụ)</h2>
 <div class="tblw"><table>
   <tr><th>Mục tiêu</th><th>Đang làm</th><th>Kế tiếp</th><th>Sau đó</th></tr>
   <tr><td><b>Thẻ xem trước link</b> · M2</td><td>FEAT-1218-0001 · backlog, chờ dev nhận</td><td>Kiểm lại trên tin thật khi dev xong</td><td>—</td></tr>
   <tr><td><b>Xác nhận 5 màn</b> · M3</td><td>Đã xác nhận đủ 5 / 5 màn</td><td>—</td><td>—</td></tr>
-  <tr><td><b>Dọn menu</b> · M1</td><td>Xếp hạng &amp; Đánh giá: EDA dữ liệu, build dần</td><td>Nối MCP dữ liệu từ Bubble cho Khách sạn, Tài chính</td><td>Xếp hạng &amp; Đánh giá lên số thật</td></tr>
-  <tr><td><b>Marketing / dịch vụ khác</b></td><td>Dịch vụ khác đang làm 1 / 3</td><td>Tư vấn &amp; CSKH và Kế toán (sắp có)</td><td>Kiểm lại spec pipeline lead (FEAT-1120-0007)</td></tr>
-  <tr><td><b>Cách tính tiền API</b></td><td>—</td><td>Anh chốt cách tính</td><td>Dashboard cho khách sạn (chưa có vé)</td></tr>
+  <tr><td><b>Dọn menu</b> · M1</td><td>Xếp hạng &amp; Đánh giá: processing, dự kiến xong 25/12</td><td>Anh Thành nối Bubble đến DB cho Khách sạn, Tài chính</td><td>Xếp hạng &amp; Đánh giá lên số thật</td></tr>
+  <tr><td><b>Marketing / dịch vụ khác</b></td><td>Dịch vụ khác 1 / 3 · cần input thông tin Kế toán và CSKH 24/7</td><td>Tư vấn &amp; CSKH và Kế toán (sắp có)</td><td>Kiểm lại spec pipeline lead (FEAT-1120-0007)</td></tr>
 </table></div>
 <p class="note">Chưa có lịch sprint nên em sắp theo thứ tự việc. Độ dài sprint anh chọn (đề xuất 2 tuần).</p>
 
@@ -268,19 +429,18 @@ tr:last-child td{border-bottom:0}
   <div class="col">
     <h3>Now</h3>
     <div class="chip doing"><b>FEAT-1218-0001</b>Thẻ xem trước link · backlog</div>
-    <div class="chip doing"><b>Xếp hạng &amp; Đánh giá</b>EDA dữ liệu, build dần</div>
-    <div class="chip doing"><b>Dịch vụ khác</b>Đang làm 1 / 3</div>
-    <div class="chip dec"><b>Khách sạn · Tài chính</b>Đợi nối MCP dữ liệu từ Bubble</div>
+    <div class="chip proc"><b>Xếp hạng &amp; Đánh giá</b>Processing · dự kiến xong 25/12</div>
+    <div class="chip doing"><b>Dịch vụ khác</b>Cần input thông tin Kế toán và CSKH 24/7</div>
+    <div class="chip dec"><b>Khách sạn · Tài chính</b>Chờ anh Thành nối Bubble đến DB</div>
   </div>
   <div class="col">
     <h3>Next</h3>
-    <div class="chip none">Nối MCP Bubble cho Khách sạn</div>
-    <div class="chip none">Nối MCP Bubble cho Tài chính</div>
+    <div class="chip none">Nối Bubble đến DB cho Khách sạn (anh Thành)</div>
+    <div class="chip none">Nối Bubble đến DB cho Tài chính (anh Thành)</div>
     <div class="chip none">Xếp hạng &amp; Đánh giá lên số thật</div>
   </div>
   <div class="col">
     <h3>Later</h3>
-    <div class="chip dec">Cách tính tiền API (còn mở)</div>
     <div class="chip none">Tư vấn &amp; CSKH và Kế toán (sắp có)</div>
     <div class="chip none">Pipeline lead cho Marketing / dịch vụ khác (kiểm lại spec)</div>
   </div>
